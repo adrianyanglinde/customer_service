@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elements": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "props"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Grid"
+                  },
+                  "props": {
+                    "type": "object",
+                    "properties": {
+                      "columns": {
+                        "type": "string",
+                        "enum": [
+                          "one",
+                          "two",
+                          "three",
+                          "four"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "columns"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "props"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Section"
+                  },
+                  "props": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "description": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "props"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Metric"
+                  },
+                  "props": {
+                    "type": "object",
+                    "properties": {
+                      "metric": {
+                        "type": "string",
+                        "enum": [
+                          "total",
+                          "connected",
+                          "lost",
+                          "lossRate",
+                          "validRate",
+                          "response",
+                          "sla",
+                          "queueTime",
+                          "evaluationRate",
+                          "satisfaction",
+                          "resolved",
+                          "ticketTotal",
+                          "completionRate",
+                          "backlog",
+                          "overdue",
+                          "transfers"
+                        ]
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "metric",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 0
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "props"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Chart"
+                  },
+                  "props": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "dataset": {
+                        "type": "string",
+                        "enum": [
+                          "trend",
+                          "channels",
+                          "categories",
+                          "agents",
+                          "heatmap",
+                          "connection",
+                          "responseBuckets",
+                          "closeReasons",
+                          "ratings",
+                          "workTrend",
+                          "workStatus",
+                          "workTypes",
+                          "departments",
+                          "faq"
+                        ]
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "line",
+                          "bar",
+                          "donut",
+                          "heatmap"
+                        ]
+                      },
+                      "description": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "dataset",
+                      "kind",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 0
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "props"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "DataTable"
+                  },
+                  "props": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "dataset": {
+                        "type": "string",
+                        "enum": [
+                          "agents",
+                          "backlog",
+                          "workload",
+                          "evaluations",
+                          "daily"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "dataset"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 0
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "props"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Insight"
+                  },
+                  "props": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "tone": {
+                        "type": "string",
+                        "enum": [
+                          "info",
+                          "warning",
+                          "success"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "text",
+                      "tone"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 0
+                  }
+                }
+              }
+            ]
+          },
+          "maxProperties": 60
+        }
+      },
+      "required": [
+        "root",
+        "elements"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "$id": "urn:service-studio:ui:2:analytics"
+}

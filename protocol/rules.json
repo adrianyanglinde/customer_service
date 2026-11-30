@@ -1,0 +1,138 @@
+{
+  "maxNodes": 60,
+  "maxDepth": 8,
+  "rootType": "Grid",
+  "containers": [
+    "Grid",
+    "Section"
+  ],
+  "tree": {
+    "connected": true,
+    "acyclic": true,
+    "uniqueParent": true
+  },
+  "choiceLists": {
+    "uniqueOptions": true,
+    "nonBlankOptions": true
+  },
+  "chartKinds": {
+    "trend": [
+      "line",
+      "bar"
+    ],
+    "channels": [
+      "bar",
+      "donut"
+    ],
+    "categories": [
+      "bar",
+      "donut"
+    ],
+    "agents": [
+      "bar"
+    ],
+    "heatmap": [
+      "heatmap"
+    ],
+    "connection": [
+      "bar",
+      "donut"
+    ],
+    "responseBuckets": [
+      "bar"
+    ],
+    "closeReasons": [
+      "bar",
+      "donut"
+    ],
+    "ratings": [
+      "bar",
+      "donut"
+    ],
+    "workTrend": [
+      "line",
+      "bar"
+    ],
+    "workStatus": [
+      "bar",
+      "donut"
+    ],
+    "workTypes": [
+      "bar",
+      "donut"
+    ],
+    "departments": [
+      "bar"
+    ],
+    "faq": [
+      "bar"
+    ]
+  },
+  "tableDatasets": [
+    "agents",
+    "backlog",
+    "workload",
+    "evaluations",
+    "daily"
+  ],
+  "scenes": {
+    "analytics": {
+      "components": [
+        "Grid",
+        "Section",
+        "Metric",
+        "Chart",
+        "DataTable",
+        "Insight"
+      ],
+      "datasets": [
+        "trend",
+        "channels",
+        "categories",
+        "agents",
+        "heatmap",
+        "connection",
+        "responseBuckets",
+        "closeReasons",
+        "ratings",
+        "workTrend",
+        "workStatus",
+        "workTypes",
+        "departments",
+        "faq",
+        "backlog",
+        "workload",
+        "evaluations",
+        "daily"
+      ],
+      "requiredComponents": []
+    },
+    "faq": {
+      "components": [
+        "Grid",
+        "Section",
+        "Insight",
+        "InfoList",
+        "Answer",
+        "SelfService",
+        "RelatedQuestions",
+        "ChoiceList"
+      ],
+      "datasets": [
+        "facts",
+        "steps",
+        "missing",
+        "timeline"
+      ],
+      "requiredComponents": [
+        "Answer"
+      ]
+    }
+  },
+  "contextConstraints": {
+    "SelfService": {
+      "prop": "action",
+      "allowlist": "allowedActions"
+    }
+  }
+}

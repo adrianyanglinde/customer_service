@@ -1,0 +1,13 @@
+{
+  "protocol": "service-studio-ui",
+  "version": "2.1.0",
+  "schemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "files": {
+    "components.json": "80699a11f96f342d5bc02101fa645464d57404884708596fa2c31dede054bb3c",
+    "rules.json": "4895dc119bfec251fe6586e4a8d07d77695e8ff84082b3d2c28c90a87c2f1a0c",
+    "analytics.schema.json": "a669b20d20dc8dc0fb78e1a2c405c512cd1b10d35a628f59087892ffb673f855",
+    "analytics.prompt.txt": "f465f5b2a1ed9b4af017c4cefdcf17fbfd7ad6acd164bf4fca91efc1883ecf3f",
+    "faq.schema.json": "eb080535ca0242561cb080a9462043b4857aa132c60983add77b1e06a55068b8",
+    "faq.prompt.txt": "710ff8d2b2e46a3bdd1ff35f5777a6d571cedc920169bb5c7dc731a9545fab4d"
+  }
+}

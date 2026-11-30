@@ -1,0 +1,53 @@
+{
+  "name": "service-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "npm run build:server && concurrently -k -n api,web \"npm run dev:server\" \"vite\"",
+    "build": "npm run build:server && npm run build:web",
+    "start": "node build/server/main.js",
+    "test": "npm run build:server && node --test tests/*.test.js",
+    "format": "prettier --write src server shared scripts tests vite.config.js package.json tsconfig*.json README.md",
+    "dev:server": "concurrently -k -n protocol,typescript,nest \"node --watch --watch-preserve-output scripts/export-protocol.mjs\" \"tsc -p tsconfig.server.json --watch --preserveWatchOutput\" \"node --watch-path=build --watch-path=protocol build/server/main.js\"",
+    "protocol:export": "node scripts/export-protocol.mjs",
+    "build:server": "npm run protocol:export && tsc -p tsconfig.server.json",
+    "build:web": "npm run protocol:export && tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "@json-render/core": "0.23.2",
+    "@json-render/react": "0.23.2",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "@reduxjs/toolkit": "^2.11.0",
+    "ajv": "^8.20.0",
+    "antd": "^5.29.3",
+    "dotenv": "^17.2.3",
+    "echarts": "^6.1.0",
+    "express": "^5.1.0",
+    "openai": "^7.65.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-redux": "^9.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  }
+}
